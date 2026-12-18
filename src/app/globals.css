@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #faf7f2;
+    color: #1c1917;
+  }
+
+  body {
+    background-color: #faf7f2;
+    color: #1c1917;
+    -webkit-font-smoothing: antialiased;
+  }
+}
