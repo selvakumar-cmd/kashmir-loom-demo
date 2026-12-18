@@ -17,7 +17,7 @@ export function PreviewBanner() {
         </span>
       </div>
 
-      <div className="pointer-events-none fixed bottom-4 right-4 z-40 rounded-full border border-gold/40 bg-charcoal/90 px-3.5 py-1.5 text-[11px] font-medium tracking-wider text-ivory/90 shadow-lg backdrop-blur-sm uppercase">
+      <div className="pointer-events-none fixed bottom-4 right-4 z-40 hidden rounded-full border border-gold/40 bg-charcoal/90 px-3.5 py-1.5 text-[11px] font-medium tracking-wider text-ivory/90 shadow-lg backdrop-blur-sm uppercase sm:block">
         Preview Mode · {siteConfig.previewStudioName}
       </div>
     </>

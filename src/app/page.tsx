@@ -48,10 +48,10 @@ export default function HomePage() {
               {siteConfig.hero.description}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
               <Link
                 href="#catalogue"
-                className="inline-flex items-center gap-2 rounded-full bg-charcoal px-7 py-3.5 text-xs font-semibold tracking-[0.15em] text-ivory uppercase transition hover:bg-walnut"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-charcoal px-7 py-3.5 text-xs font-semibold tracking-[0.15em] text-ivory uppercase transition hover:bg-walnut sm:w-auto"
               >
                 {siteConfig.hero.primaryCta}
                 <ArrowDownRight className="h-4 w-4 text-gold" />
@@ -60,35 +60,35 @@ export default function HomePage() {
                 href={whatsappDirectUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-charcoal bg-ivory px-7 py-3.5 text-xs font-semibold tracking-[0.15em] text-charcoal uppercase transition hover:bg-charcoal hover:text-ivory"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-charcoal bg-ivory px-7 py-3.5 text-xs font-semibold tracking-[0.15em] text-charcoal uppercase transition hover:bg-charcoal hover:text-ivory sm:w-auto"
               >
                 <MessageCircle className="h-4 w-4 text-gold" />
                 {siteConfig.hero.secondaryCta}
               </a>
             </div>
 
-            <div className="mt-10 grid grid-cols-3 gap-4 border-t border-stone pt-6">
+            <div className="mt-10 grid grid-cols-3 gap-3 border-t border-stone pt-6 sm:gap-4">
               <div>
-                <p className="font-serif text-2xl font-semibold text-charcoal">
+                <p className="font-serif text-xl font-semibold text-charcoal sm:text-2xl">
                   100%
                 </p>
-                <p className="mt-0.5 text-xs text-muted">
+                <p className="mt-0.5 text-[11px] text-muted sm:text-xs">
                   Artisan Crafted at Origin
                 </p>
               </div>
               <div>
-                <p className="font-serif text-2xl font-semibold text-charcoal">
+                <p className="font-serif text-xl font-semibold text-charcoal sm:text-2xl">
                   3 Core
                 </p>
-                <p className="mt-0.5 text-xs text-muted">
+                <p className="mt-0.5 text-[11px] text-muted sm:text-xs">
                   Shawls · Kaleens · Wear
                 </p>
               </div>
               <div>
-                <p className="font-serif text-2xl font-semibold text-charcoal">
+                <p className="font-serif text-xl font-semibold text-charcoal sm:text-2xl">
                   Direct
                 </p>
-                <p className="mt-0.5 text-xs text-muted">
+                <p className="mt-0.5 text-[11px] text-muted sm:text-xs">
                   Retail &amp; Wholesale Quotes
                 </p>
               </div>

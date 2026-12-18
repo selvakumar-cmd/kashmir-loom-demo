@@ -79,7 +79,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               {product.specs.map((spec) => (
                 <div
                   key={spec.label}
-                  className="grid grid-cols-3 gap-4 px-5 py-3.5 text-sm"
+                  className="grid grid-cols-1 gap-1 px-5 py-3.5 text-sm sm:grid-cols-3 sm:gap-4"
                 >
                   <dt className="font-medium text-walnut">{spec.label}</dt>
                   <dd className="col-span-2 text-muted">{spec.value}</dd>
