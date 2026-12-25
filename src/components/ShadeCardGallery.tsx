@@ -80,6 +80,7 @@ export function ShadeCardGallery() {
           onClick={() => setSelectedCard(null)}
         >
           <div
+            data-lenis-prevent
             className="max-h-[92vh] w-full max-w-3xl overflow-auto border border-rule bg-white p-4 shadow-2xl sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >

@@ -3,6 +3,7 @@ import { Inter, Libre_Baskerville } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PreviewBanner } from "@/components/PreviewBanner";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { WhatsAppConcierge } from "@/components/WhatsAppConcierge";
 import { siteConfig } from "@/data/siteConfig";
 import { ProductStoreProvider } from "@/lib/productStore";
@@ -37,6 +38,7 @@ export default function RootLayout({
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body className="min-h-screen bg-white font-sans text-ink antialiased">
         <ProductStoreProvider>
+          <SmoothScroll />
           <PreviewBanner />
           <Header />
           <main>{children}</main>

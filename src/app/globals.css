@@ -4,9 +4,17 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     background-color: #ffffff;
     color: #141619;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
   }
 
   body {
