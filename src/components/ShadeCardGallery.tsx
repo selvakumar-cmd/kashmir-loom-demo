@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { Expand, MessageCircle, X } from "lucide-react";
 import { THREAD_SHADE_CARDS } from "@/data/catalog";
 import { buildWhatsAppUrl } from "@/data/siteConfig";
@@ -16,23 +15,20 @@ export function ShadeCardGallery() {
   );
 
   return (
-    <section
-      id="shade-cards"
-      className="border-b border-stone bg-ivory py-16 sm:py-24"
-    >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+    <section className="bg-white py-14 sm:py-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
+        <div className="flex flex-col gap-5 border-b border-rule pb-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.2em] text-gold-dark uppercase">
-              Custom Embroidery &amp; Dyeing
+            <p className="text-xs font-semibold tracking-[0.18em] text-crimson uppercase">
+              OEM Colour Reference
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-medium text-charcoal sm:text-4xl">
-              Viscose Thread Shade Cards (AZO-Free)
+            <h2 className="mt-2 font-serif text-2xl font-bold text-ink sm:text-3xl">
+              OEKO-TEX Standard 100 Viscose Thread Shade Cards
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-              For OEM and private-label orders, choose from 120+ OEKO-TEX
-              Standard 100 certified viscose rayon embroidery thread shades. Tap
-              any card to zoom and reference exact shade codes.
+            <p className="mt-2 text-sm leading-relaxed text-steel">
+              Select from 120+ AZO-free embroidery yarn shades for custom
+              Kaftan, Shawl, and Pashmina orders. Click any card below to inspect
+              exact shade numbers at full resolution.
             </p>
           </div>
 
@@ -40,39 +36,38 @@ export function ShadeCardGallery() {
             href={shadeEnquiryUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-charcoal px-6 py-3 text-xs font-semibold tracking-[0.15em] text-ivory uppercase transition hover:bg-walnut"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-sm bg-navy px-5 py-3 text-xs font-semibold tracking-wider text-white uppercase transition hover:bg-navy-light"
           >
-            <MessageCircle className="h-4 w-4 text-gold" />
+            <MessageCircle className="h-4 w-4 text-brass" />
             Request Shade Match
           </a>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {THREAD_SHADE_CARDS.map((card) => (
             <button
               key={card.id}
               type="button"
               onClick={() => setSelectedCard(card)}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-stone bg-white text-left transition hover:-translate-y-1 hover:border-gold hover:shadow-lg"
+              className="group flex flex-col overflow-hidden border border-rule bg-white text-left transition hover:border-navy hover:shadow-md"
             >
-              <div className="relative aspect-[3/4] w-full overflow-hidden bg-sand">
-                <Image
+              <div className="relative aspect-[3/4] w-full overflow-hidden bg-paper">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
                   src={card.image}
                   alt={card.title}
-                  fill
-                  className="object-cover object-top transition duration-500 group-hover:scale-105"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105"
                 />
-                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-charcoal/85 px-3 py-1 text-[10px] font-medium tracking-wider text-ivory uppercase backdrop-blur-sm">
-                  <Expand className="h-3 w-3 text-gold" />
-                  Zoom Card
+                <span className="inline-flex items-center gap-1 bg-navy/90 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-white uppercase absolute bottom-2.5 right-2.5">
+                  <Expand className="h-3 w-3 text-brass" />
+                  Zoom
                 </span>
               </div>
               <div className="p-4">
-                <h3 className="font-serif text-lg font-medium text-charcoal">
+                <h3 className="font-serif text-base font-bold text-ink">
                   {card.title}
                 </h3>
-                <p className="mt-1 text-xs text-muted">{card.subtitle}</p>
+                <p className="mt-1 text-xs text-steel">{card.subtitle}</p>
               </div>
             </button>
           ))}
@@ -81,38 +76,35 @@ export function ShadeCardGallery() {
 
       {selectedCard && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
           onClick={() => setSelectedCard(null)}
         >
           <div
-            className="relative max-h-[90vh] w-full max-w-2xl overflow-auto rounded-2xl bg-ivory p-4 shadow-2xl sm:p-6"
+            className="max-h-[92vh] w-full max-w-3xl overflow-auto border border-rule bg-white p-4 shadow-2xl sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mb-4 flex items-start justify-between gap-4">
+            <div className="mb-4 flex items-start justify-between gap-4 border-b border-rule pb-3">
               <div>
-                <h3 className="font-serif text-2xl font-medium text-charcoal">
+                <h3 className="font-serif text-xl font-bold text-ink">
                   {selectedCard.title}
                 </h3>
-                <p className="text-xs text-muted">{selectedCard.subtitle}</p>
+                <p className="text-xs text-steel">{selectedCard.subtitle}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedCard(null)}
                 aria-label="Close shade card preview"
-                className="rounded-full border border-stone p-2 text-charcoal hover:bg-sand"
+                className="rounded-sm border border-rule p-2 text-ink hover:bg-paper"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-
-            <div className="overflow-hidden rounded-xl border border-stone bg-white">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={selectedCard.image}
-                alt={selectedCard.title}
-                className="block h-auto w-full"
-              />
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={selectedCard.image}
+              alt={selectedCard.title}
+              className="block h-auto w-full border border-rule bg-white"
+            />
           </div>
         </div>
       )}

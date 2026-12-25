@@ -25,11 +25,11 @@ export const siteConfig = {
 
   hero: {
     eyebrow: "Manufacturers & Exporters Since 1970 · 63+ Countries",
-    title: "Fine Kashmiri Shawls, Silk Cashmere & Artisanal Apparel",
+    title: "Kashmiri Shawls, Silk Cashmere & Global Export Apparel",
     description:
-      "Combining master Kashmiri handcraft with precision export manufacturing. Private catalogue showcasing pure Cashmere, Silk Cashmere, Pashmina Shawls, Kaftans, Ponchos, and Fur & Lace wraps—with full OEM private-label customization.",
-    image: "/images/hero.jpg",
-    primaryCta: "Explore Catalogue",
+      "Combining master Kashmiri craftsmanship with reliable export-house manufacturing. Browse our six core B2B collections—Cashmere, Silk Cashmere, Pashmina, Kaftans, Ponchos & Capes, and Fur & Laces—with full OEM private-label customization.",
+    image: "/images/brand/hero-1.jpg",
+    primaryCta: "View All Products",
     secondaryCta: "Request B2B Quote",
   },
 

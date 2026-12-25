@@ -5,13 +5,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #faf7f2;
-    color: #1c1917;
+    background-color: #ffffff;
+    color: #181c20;
   }
 
   body {
-    background-color: #faf7f2;
-    color: #1c1917;
+    background-color: #ffffff;
+    color: #181c20;
     -webkit-font-smoothing: antialiased;
   }
 }

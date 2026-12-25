@@ -1,26 +1,30 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Libre_Baskerville } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PreviewBanner } from "@/components/PreviewBanner";
 import { siteConfig } from "@/data/siteConfig";
+import { ProductStoreProvider } from "@/lib/productStore";
 import "./globals.css";
 
-const serif = Cormorant_Garamond({
+const serif = Libre_Baskerville({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "700"],
   variable: "--font-serif",
 });
 
-const sans = Plus_Jakarta_Sans({
+const sans = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
 });
 
 export const metadata: Metadata = {
-  title: `${siteConfig.brandName} | Est. 1970 · Kashmiri Shawls & Export Catalogue`,
+  title: `${siteConfig.brandName} | Manufacturers & Exporters Since 1970`,
   description: siteConfig.hero.description,
+  icons: {
+    icon: "/images/brand/favicon.png",
+  },
 };
 
 export default function RootLayout({
@@ -30,11 +34,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
-      <body className="min-h-screen bg-ivory font-sans text-charcoal antialiased">
-        <PreviewBanner />
-        <Header />
-        <main>{children}</main>
-        <Footer />
+      <body className="min-h-screen bg-white font-sans text-ink antialiased">
+        <ProductStoreProvider>
+          <PreviewBanner />
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </ProductStoreProvider>
       </body>
     </html>
   );

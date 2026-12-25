@@ -4,22 +4,16 @@ export function PreviewBanner() {
   if (!siteConfig.previewMode) return null;
 
   return (
-    <>
-      <div className="sticky top-0 z-50 border-b border-gold/30 bg-charcoal px-4 py-2 text-center text-xs tracking-[0.16em] text-ivory uppercase">
-        <span className="font-semibold text-gold">Demo Preview</span>
-        <span className="mx-2 text-ivory/40">•</span>
-        <span>Built by {siteConfig.previewStudioName}</span>
-        <span className="hidden sm:inline">
-          <span className="mx-2 text-ivory/40">•</span>
-          <span className="text-ivory/80">
-            Full Preview — Pending Final Launch &amp; Domain Connection
-          </span>
+    <div className="border-b border-crimson/40 bg-black px-4 py-1.5 text-center text-[11px] font-medium tracking-[0.14em] text-white/90 uppercase">
+      <span className="font-semibold text-amber-400">Preview Build</span>
+      <span className="mx-2 text-white/30">|</span>
+      <span>Prepared by {siteConfig.previewStudioName}</span>
+      <span className="hidden md:inline">
+        <span className="mx-2 text-white/30">|</span>
+        <span className="text-white/75">
+          Pending Final Approval &amp; Custom Domain Connection
         </span>
-      </div>
-
-      <div className="pointer-events-none fixed bottom-4 right-4 z-40 hidden rounded-full border border-gold/40 bg-charcoal/90 px-3.5 py-1.5 text-[11px] font-medium tracking-wider text-ivory/90 shadow-lg backdrop-blur-sm uppercase sm:block">
-        Preview Mode · {siteConfig.previewStudioName}
-      </div>
-    </>
+      </span>
+    </div>
   );
 }

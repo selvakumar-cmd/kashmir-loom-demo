@@ -6,6 +6,7 @@ import { buildWhatsAppUrl } from "@/data/siteConfig";
 
 export function EnquiryForm() {
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [enquiryType, setEnquiryType] = useState("Wholesale / Global Export");
   const [category, setCategory] = useState("Cashmere");
   const [notes, setNotes] = useState("");
@@ -13,11 +14,12 @@ export function EnquiryForm() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const message = [
-      `Hi Kashmir Textile Industries! I'd like to request a quotation:`,
+      `Hi Kashmir Textile Industries! I'd like to request a B2B quotation:`,
       `• Name / Company: ${name.trim() || "Not specified"}`,
+      email.trim() ? `• Business Email: ${email.trim()}` : "",
       `• Order Type: ${enquiryType}`,
       `• Collection: ${category}`,
-      notes.trim() ? `• Specifications / Codes: ${notes.trim()}` : "",
+      notes.trim() ? `• Requirements / Codes: ${notes.trim()}` : "",
     ]
       .filter(Boolean)
       .join("\n");
@@ -28,15 +30,23 @@ export function EnquiryForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-stone bg-ivory p-6 shadow-sm sm:p-8"
+      className="border border-rule bg-white p-6 shadow-sm sm:p-8"
     >
-      <div className="grid gap-4 sm:grid-cols-2">
+      <h2 className="font-serif text-xl font-bold text-ink">
+        Request Export Quotation
+      </h2>
+      <p className="mt-1 text-xs text-steel">
+        Submit your inquiry below—opens directly with our New Delhi export desk
+        on WhatsApp.
+      </p>
+
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <div>
           <label
             htmlFor="enquiry-name"
-            className="block text-xs font-semibold tracking-wider text-walnut uppercase"
+            className="block text-xs font-semibold tracking-wider text-ink uppercase"
           >
-            Your Name / Company
+            Name / Company *
           </label>
           <input
             id="enquiry-name"
@@ -44,23 +54,42 @@ export function EnquiryForm() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g., Elena Rossi / Atelier Milano"
-            className="mt-1.5 w-full rounded-lg border border-stone bg-white px-3.5 py-2.5 text-sm text-charcoal outline-none transition focus:border-gold"
+            placeholder="e.g., Atelier Milano"
+            className="mt-1.5 w-full rounded-sm border border-rule bg-paper px-3.5 py-2.5 text-sm text-ink outline-none focus:border-navy focus:bg-white"
           />
         </div>
 
         <div>
           <label
-            htmlFor="enquiry-type"
-            className="block text-xs font-semibold tracking-wider text-walnut uppercase"
+            htmlFor="enquiry-email"
+            className="block text-xs font-semibold tracking-wider text-ink uppercase"
           >
-            Enquiry Type
+            Business Email
+          </label>
+          <input
+            id="enquiry-email"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="buyer@company.com"
+            className="mt-1.5 w-full rounded-sm border border-rule bg-paper px-3.5 py-2.5 text-sm text-ink outline-none focus:border-navy focus:bg-white"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div>
+          <label
+            htmlFor="enquiry-type"
+            className="block text-xs font-semibold tracking-wider text-ink uppercase"
+          >
+            Order Type
           </label>
           <select
             id="enquiry-type"
             value={enquiryType}
             onChange={(e) => setEnquiryType(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-stone bg-white px-3.5 py-2.5 text-sm text-charcoal outline-none transition focus:border-gold"
+            className="mt-1.5 w-full rounded-sm border border-rule bg-paper px-3.5 py-2.5 text-sm text-ink outline-none focus:border-navy focus:bg-white"
           >
             <option>Wholesale / Global Export</option>
             <option>OEM / Private Label Manufacturing</option>
@@ -68,54 +97,54 @@ export function EnquiryForm() {
             <option>Sample Request</option>
           </select>
         </div>
-      </div>
 
-      <div className="mt-4">
-        <label
-          htmlFor="enquiry-category"
-          className="block text-xs font-semibold tracking-wider text-walnut uppercase"
-        >
-          Collection of Interest
-        </label>
-        <select
-          id="enquiry-category"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-          className="mt-1.5 w-full rounded-lg border border-stone bg-white px-3.5 py-2.5 text-sm text-charcoal outline-none transition focus:border-gold"
-        >
-          <option>Cashmere</option>
-          <option>Silk Cashmere</option>
-          <option>Pashmina Shawls</option>
-          <option>Kaftans</option>
-          <option>Ponchos &amp; Capes</option>
-          <option>Fur &amp; Laces</option>
-          <option>Custom Shade Card / Mixed Assortment</option>
-        </select>
+        <div>
+          <label
+            htmlFor="enquiry-category"
+            className="block text-xs font-semibold tracking-wider text-ink uppercase"
+          >
+            Collection
+          </label>
+          <select
+            id="enquiry-category"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            className="mt-1.5 w-full rounded-sm border border-rule bg-paper px-3.5 py-2.5 text-sm text-ink outline-none focus:border-navy focus:bg-white"
+          >
+            <option>Cashmere</option>
+            <option>Silk Cashmere</option>
+            <option>Pashmina</option>
+            <option>Kaftans</option>
+            <option>Ponchos &amp; Capes</option>
+            <option>Fur &amp; Laces</option>
+            <option>Custom Shade Card / Mixed Order</option>
+          </select>
+        </div>
       </div>
 
       <div className="mt-4">
         <label
           htmlFor="enquiry-notes"
-          className="block text-xs font-semibold tracking-wider text-walnut uppercase"
+          className="block text-xs font-semibold tracking-wider text-ink uppercase"
         >
-          Product Codes, Dimensions, or Custom Label Notes
+          Product Codes, Dimensions &amp; Quantity
         </label>
         <textarea
           id="enquiry-notes"
-          rows={3}
+          rows={4}
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          placeholder="Mention product codes (e.g., KTI-CS-01), thread shade numbers, quantities, or destination country..."
-          className="mt-1.5 w-full rounded-lg border border-stone bg-white px-3.5 py-2.5 text-sm text-charcoal outline-none transition focus:border-gold"
+          placeholder="Specify product codes (e.g., KTI-CS-01), target country, custom brand tag requirements, or thread shade numbers..."
+          className="mt-1.5 w-full rounded-sm border border-rule bg-paper px-3.5 py-2.5 text-sm text-ink outline-none focus:border-navy focus:bg-white"
         />
       </div>
 
       <button
         type="submit"
-        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-charcoal px-6 py-3 text-xs font-semibold tracking-[0.15em] text-ivory uppercase transition hover:bg-walnut"
+        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-sm bg-crimson px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase transition hover:bg-crimson-dark"
       >
-        <MessageCircle className="h-4 w-4 text-gold" />
-        Send Enquiry on WhatsApp
+        <MessageCircle className="h-4 w-4" />
+        Send Quote Request via WhatsApp
       </button>
     </form>
   );
