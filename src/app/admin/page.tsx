@@ -5,8 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ExternalLink,
+  LayoutDashboard,
   Lock,
   LogOut,
+  Package,
+  Palette,
   Pencil,
   Plus,
   RotateCcw,
@@ -93,7 +96,7 @@ export default function AdminPage() {
       }
     } else {
       setLoginError(
-        `Invalid credentials. For preview mode use ${DEMO_EMAIL} / ${DEMO_PASS}`
+        `Invalid credentials. Preview login: ${DEMO_EMAIL} / ${DEMO_PASS}`
       );
     }
   };
@@ -201,25 +204,25 @@ export default function AdminPage() {
 
   if (!authed) {
     return (
-      <section className="bg-paper py-16 sm:py-24">
-        <div className="mx-auto max-w-md border border-rule bg-white p-8 shadow-sm">
-          <div className="flex items-center gap-3 border-b border-rule pb-5">
-            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-navy p-0.5">
+      <section className="flex min-h-[75vh] items-center bg-paper px-5 py-16">
+        <div className="mx-auto w-full max-w-md border border-rule bg-white p-8 shadow-lg sm:p-10">
+          <div className="flex items-center gap-3.5 border-b border-rule pb-5">
+            <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-white p-0.5 ring-1 ring-brass/70">
               <Image
                 src="/images/brand/logo.png"
                 alt={siteConfig.brandName}
                 fill
                 className="object-cover object-left"
-                sizes="40px"
+                sizes="44px"
               />
             </div>
             <div>
-              <h1 className="font-serif text-lg font-bold text-ink">
-                Admin Portal
-              </h1>
-              <p className="text-[11px] tracking-wider text-steel uppercase">
-                {siteConfig.brandName}
+              <p className="text-[10px] font-semibold tracking-[0.2em] text-brass uppercase">
+                Executive Portal
               </p>
+              <h1 className="font-serif text-xl font-bold text-ink">
+                {siteConfig.brandName}
+              </h1>
             </div>
           </div>
 
@@ -227,7 +230,7 @@ export default function AdminPage() {
             <div>
               <label
                 htmlFor="admin-email"
-                className="block text-xs font-semibold tracking-wider text-ink uppercase"
+                className="block text-[11px] font-semibold tracking-[0.14em] text-ink uppercase"
               >
                 Admin Email
               </label>
@@ -238,14 +241,14 @@ export default function AdminPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={DEMO_EMAIL}
-                className="mt-1.5 w-full rounded-sm border border-rule bg-paper px-3.5 py-2.5 text-sm outline-none focus:border-navy focus:bg-white"
+                className="mt-1.5 w-full border border-rule bg-paper px-3.5 py-2.5 text-sm outline-none focus:border-navy focus:bg-white"
               />
             </div>
 
             <div>
               <label
                 htmlFor="admin-password"
-                className="block text-xs font-semibold tracking-wider text-ink uppercase"
+                className="block text-[11px] font-semibold tracking-[0.14em] text-ink uppercase"
               >
                 Password
               </label>
@@ -256,36 +259,36 @@ export default function AdminPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password"
-                className="mt-1.5 w-full rounded-sm border border-rule bg-paper px-3.5 py-2.5 text-sm outline-none focus:border-navy focus:bg-white"
+                className="mt-1.5 w-full border border-rule bg-paper px-3.5 py-2.5 text-sm outline-none focus:border-navy focus:bg-white"
               />
             </div>
 
             {loginError && (
-              <p className="border border-crimson/30 bg-crimson/5 px-3 py-2 text-xs text-crimson">
+              <p className="border-l-2 border-crimson bg-crimson/5 px-3 py-2 text-xs text-crimson">
                 {loginError}
               </p>
             )}
 
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-navy py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase transition hover:bg-navy-light"
+              className="inline-flex w-full items-center justify-center gap-2 bg-navy py-3.5 text-[11px] font-semibold tracking-[0.2em] text-white uppercase transition hover:bg-navy-light"
             >
               <Lock className="h-3.5 w-3.5 text-brass" />
-              Sign In to Dashboard
+              Sign In to CMS
             </button>
           </form>
 
-          <div className="mt-6 border border-rule bg-paper p-3.5 text-xs text-steel">
-            <p className="font-semibold text-ink">Demo Preview Credentials</p>
-            <p className="mt-1 font-mono text-[11px]">
-              Email: {DEMO_EMAIL}
+          <div className="mt-6 border-t border-rule pt-4 text-xs text-steel">
+            <p className="font-semibold text-ink">Preview Credentials</p>
+            <p className="mt-1 font-mono text-[11px] text-navy">
+              {DEMO_EMAIL}
               <br />
-              Pass: {DEMO_PASS}
+              {DEMO_PASS}
             </p>
-            <p className="mt-2 text-[11px] leading-relaxed text-steel">
-              Preview CMS runs locally in your browser. Private cloud database
-              (Supabase / PostgreSQL) &amp; custom credentials are wired on
-              final launch.
+            <p className="mt-2 text-[11px] leading-relaxed">
+              Preview session uses browser storage. Live cloud database
+              (Supabase / PostgreSQL) &amp; private credentials connect at
+              domain launch.
             </p>
           </div>
         </div>
@@ -312,35 +315,74 @@ export default function AdminPage() {
   ).length;
 
   return (
-    <section className="min-h-[75vh] bg-paper py-10">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
-        {/* Top Header */}
-        <div className="flex flex-col justify-between gap-4 border-b border-rule pb-6 md:flex-row md:items-center">
+    <div className="grid min-h-[82vh] bg-paper lg:grid-cols-12">
+      {/* Dark Executive CMS Sidebar */}
+      <aside className="flex flex-col justify-between bg-navy p-6 text-white lg:col-span-3 xl:col-span-2">
+        <div>
+          <p className="text-[10px] font-semibold tracking-[0.22em] text-brass uppercase">
+            CMS Workspace
+          </p>
+          <p className="mt-1 font-serif text-lg font-bold text-white">
+            Catalogue Manager
+          </p>
+
+          <nav className="mt-7 space-y-1 text-xs font-medium tracking-[0.1em] uppercase">
+            <span className="flex items-center gap-2.5 bg-navy-light px-3 py-2.5 text-brass-light">
+              <LayoutDashboard className="h-4 w-4 text-brass" />
+              Overview
+            </span>
+            <span className="flex items-center gap-2.5 px-3 py-2.5 text-white/75">
+              <Package className="h-4 w-4 text-brass/80" />
+              Products ({products.length})
+            </span>
+            <Link
+              href="/shade-cards"
+              className="flex items-center gap-2.5 px-3 py-2.5 text-white/70 transition hover:bg-navy-light hover:text-white"
+            >
+              <Palette className="h-4 w-4 text-brass/80" />
+              Shade Cards
+            </Link>
+            <Link
+              href="/products"
+              className="flex items-center gap-2.5 px-3 py-2.5 text-white/70 transition hover:bg-navy-light hover:text-white"
+            >
+              <ExternalLink className="h-4 w-4 text-brass/80" />
+              Live Catalogue
+            </Link>
+          </nav>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="mt-8 inline-flex w-full items-center justify-center gap-2 border border-white/20 px-4 py-2.5 text-[11px] font-semibold tracking-[0.16em] text-white/85 uppercase transition hover:border-brass hover:text-brass-light"
+        >
+          <LogOut className="h-3.5 w-3.5" />
+          Sign Out
+        </button>
+      </aside>
+
+      {/* Main Content Area */}
+      <div className="p-5 sm:p-8 lg:col-span-9 xl:col-span-10">
+        <div className="flex flex-col justify-between gap-4 border-b border-rule pb-5 md:flex-row md:items-center">
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.16em] text-crimson uppercase">
-              Product Management CMS
-            </p>
-            <h1 className="mt-1 font-serif text-2xl font-bold text-ink sm:text-3xl">
-              {siteConfig.brandName} — Catalogue Admin
+            <h1 className="font-serif text-2xl font-bold text-ink">
+              Export Product Catalogue
             </h1>
+            <p className="mt-1 text-xs text-steel">
+              Add, update, or remove styles synced with the public catalogue.
+            </p>
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-2 md:flex-nowrap">
+          <div className="flex shrink-0 items-center gap-2.5">
             <button
               type="button"
               onClick={openAdd}
-              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-sm bg-crimson px-3.5 py-2.5 text-xs font-semibold tracking-wider text-white uppercase hover:bg-crimson-dark"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 bg-brass px-4 py-2.5 text-[11px] font-semibold tracking-[0.16em] text-navy uppercase transition hover:bg-brass-light"
             >
               <Plus className="h-4 w-4" />
               Add Product
             </button>
-            <Link
-              href="/products"
-              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-sm border border-navy bg-white px-3.5 py-2.5 text-xs font-semibold tracking-wider text-navy uppercase hover:bg-navy hover:text-white"
-            >
-              <ExternalLink className="h-3.5 w-3.5" />
-              View Catalogue
-            </Link>
             <button
               type="button"
               onClick={() => {
@@ -348,23 +390,15 @@ export default function AdminPage() {
                   resetCatalog();
                 }
               }}
-              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-sm border border-rule bg-white px-3 py-2.5 text-xs font-medium text-steel hover:border-navy hover:text-ink"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 border border-rule bg-white px-3.5 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-steel uppercase hover:border-navy hover:text-ink"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset
             </button>
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-sm border border-rule bg-white px-3 py-2.5 text-xs font-medium text-ink hover:bg-navy hover:text-white"
-            >
-              <LogOut className="h-3.5 w-3.5" />
-              Sign Out
-            </button>
           </div>
         </div>
 
-        {/* Summary KPI Strip */}
+        {/* KPI Cards */}
         <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {[
             { label: "Total Styles", value: products.length },
@@ -374,9 +408,9 @@ export default function AdminPage() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="border border-rule bg-white p-5"
+              className="border border-rule border-t-2 border-t-brass bg-white p-5"
             >
-              <p className="text-[11px] font-semibold tracking-wider text-steel uppercase">
+              <p className="text-[10px] font-semibold tracking-[0.2em] text-steel uppercase">
                 {stat.label}
               </p>
               <p className="mt-2 font-serif text-3xl font-bold text-ink">
@@ -386,18 +420,18 @@ export default function AdminPage() {
           ))}
         </div>
 
-        {/* Preview Sync Notice */}
-        <div className="mt-6 border-l-4 border-brass bg-white px-4 py-3 text-xs text-steel">
-          <strong className="text-ink">Preview CMS Active:</strong> Products you
-          add, edit, or delete here immediately update the{" "}
+        {/* Notice */}
+        <div className="mt-5 border-l-2 border-brass bg-white px-4 py-3 text-xs text-steel">
+          <strong className="text-ink">Preview CMS Mode:</strong> Changes save
+          locally in this browser and update{" "}
           <Link href="/products" className="font-semibold text-crimson underline">
             /products
           </Link>{" "}
-          catalogue inside this browser. On final launch, this connects to a
-          live cloud database (Supabase / PostgreSQL) with private credentials.
+          immediately. Cloud database (Supabase / PostgreSQL) &amp; private
+          admin auth are wired at final launch.
         </div>
 
-        {/* Search & Filter */}
+        {/* Filter & Search */}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2">
             {CATEGORIES.map((cat) => (
@@ -405,7 +439,7 @@ export default function AdminPage() {
                 key={cat}
                 type="button"
                 onClick={() => setFilterCat(cat)}
-                className={`rounded-sm border px-3 py-1.5 text-xs font-semibold tracking-wider uppercase ${
+                className={`border px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase transition ${
                   filterCat === cat
                     ? "border-navy bg-navy text-white"
                     : "border-rule bg-white text-steel hover:border-navy"
@@ -422,27 +456,27 @@ export default function AdminPage() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search products..."
-              className="w-full rounded-sm border border-rule bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-navy"
+              placeholder="Search SKU or name..."
+              className="w-full border border-rule bg-white py-2 pl-9 pr-3 text-xs outline-none focus:border-navy"
             />
           </div>
         </div>
 
-        {/* Product Table */}
-        <div className="mt-6 overflow-x-auto border border-rule bg-white">
+        {/* Data Table */}
+        <div className="mt-5 overflow-x-auto border border-rule bg-white">
           <table className="min-w-full divide-y divide-rule text-left text-sm">
-            <thead className="bg-navy text-[11px] font-semibold tracking-wider text-white uppercase">
+            <thead className="bg-navy text-[10px] font-semibold tracking-[0.18em] text-brass uppercase">
               <tr>
-                <th className="px-4 py-3">Item</th>
-                <th className="px-4 py-3">SKU</th>
-                <th className="px-4 py-3">Category</th>
-                <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3 text-right">Actions</th>
+                <th className="px-4 py-3.5">Product</th>
+                <th className="px-4 py-3.5">SKU</th>
+                <th className="px-4 py-3.5">Collection</th>
+                <th className="px-4 py-3.5">Status</th>
+                <th className="px-4 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-rule">
               {filtered.map((p) => (
-                <tr key={p.id} className="hover:bg-paper/60">
+                <tr key={p.id} className="transition hover:bg-paper/70">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <div className="relative h-12 w-10 shrink-0 overflow-hidden border border-rule bg-paper">
@@ -454,7 +488,7 @@ export default function AdminPage() {
                         />
                       </div>
                       <div className="min-w-0">
-                        <p className="truncate font-medium text-ink">
+                        <p className="truncate text-sm font-medium text-ink">
                           {p.name}
                         </p>
                         <p className="truncate text-xs text-steel">
@@ -478,9 +512,9 @@ export default function AdminPage() {
                     <button
                       type="button"
                       onClick={() => openEdit(p)}
-                      className="mr-2 inline-flex items-center gap-1 rounded-sm border border-rule px-2.5 py-1.5 text-xs font-medium text-navy hover:border-navy"
+                      className="mr-2 inline-flex items-center gap-1 border border-rule px-2.5 py-1.5 text-[11px] font-medium text-navy hover:border-navy"
                     >
-                      <Pencil className="h-3.5 w-3.5" />
+                      <Pencil className="h-3 w-3" />
                       Edit
                     </button>
                     <button
@@ -490,9 +524,9 @@ export default function AdminPage() {
                           deleteProduct(p.id);
                         }
                       }}
-                      className="inline-flex items-center gap-1 rounded-sm border border-crimson/30 px-2.5 py-1.5 text-xs font-medium text-crimson hover:bg-crimson hover:text-white"
+                      className="inline-flex items-center gap-1 border border-crimson/30 px-2.5 py-1.5 text-[11px] font-medium text-crimson hover:bg-crimson hover:text-white"
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
+                      <Trash2 className="h-3 w-3" />
                       Delete
                     </button>
                   </td>
@@ -503,16 +537,16 @@ export default function AdminPage() {
         </div>
       </div>
 
-      {/* Add / Edit Product Modal */}
+      {/* Add / Edit Modal */}
       {modalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
           onClick={() => setModalOpen(false)}
         >
           <form
             onSubmit={handleSave}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[92vh] w-full max-w-2xl overflow-auto border border-rule bg-white p-6 shadow-2xl"
+            className="max-h-[92vh] w-full max-w-2xl overflow-auto border border-brass/40 bg-white p-6 shadow-2xl"
           >
             <div className="mb-5 flex items-center justify-between border-b border-rule pb-3">
               <h2 className="font-serif text-xl font-bold text-ink">
@@ -521,7 +555,7 @@ export default function AdminPage() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-sm border border-rule p-1.5 hover:bg-paper"
+                className="border border-rule p-1.5 hover:bg-paper"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -529,7 +563,7 @@ export default function AdminPage() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold tracking-wider text-ink uppercase">
+                <label className="block text-[11px] font-semibold tracking-[0.14em] text-ink uppercase">
                   Product Name *
                 </label>
                 <input
@@ -537,12 +571,12 @@ export default function AdminPage() {
                   type="text"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="mt-1 w-full rounded-sm border border-rule bg-paper px-3 py-2 text-sm outline-none focus:border-navy focus:bg-white"
+                  className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm outline-none focus:border-navy focus:bg-white"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold tracking-wider text-ink uppercase">
+                <label className="block text-[11px] font-semibold tracking-[0.14em] text-ink uppercase">
                   SKU Code *
                 </label>
                 <input
@@ -550,12 +584,12 @@ export default function AdminPage() {
                   type="text"
                   value={form.code}
                   onChange={(e) => setForm({ ...form, code: e.target.value })}
-                  className="mt-1 w-full rounded-sm border border-rule bg-paper px-3 py-2 text-sm outline-none focus:border-navy focus:bg-white"
+                  className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm outline-none focus:border-navy focus:bg-white"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold tracking-wider text-ink uppercase">
+                <label className="block text-[11px] font-semibold tracking-[0.14em] text-ink uppercase">
                   Category
                 </label>
                 <select
@@ -566,7 +600,7 @@ export default function AdminPage() {
                       category: e.target.value as ProductCategory,
                     })
                   }
-                  className="mt-1 w-full rounded-sm border border-rule bg-paper px-3 py-2 text-sm outline-none focus:border-navy focus:bg-white"
+                  className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm outline-none focus:border-navy focus:bg-white"
                 >
                   {CATEGORIES.filter((c) => c !== "All").map((cat) => (
                     <option key={cat} value={cat}>
@@ -577,7 +611,7 @@ export default function AdminPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold tracking-wider text-ink uppercase">
+                <label className="block text-[11px] font-semibold tracking-[0.14em] text-ink uppercase">
                   Availability
                 </label>
                 <select
@@ -588,7 +622,7 @@ export default function AdminPage() {
                       availability: e.target.value as Product["availability"],
                     })
                   }
-                  className="mt-1 w-full rounded-sm border border-rule bg-paper px-3 py-2 text-sm outline-none focus:border-navy focus:bg-white"
+                  className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm outline-none focus:border-navy focus:bg-white"
                 >
                   <option value="Export Ready">Export Ready</option>
                   <option value="Made to Order">Made to Order</option>
@@ -599,7 +633,7 @@ export default function AdminPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold tracking-wider text-ink uppercase">
+                <label className="block text-[11px] font-semibold tracking-[0.14em] text-ink uppercase">
                   Dimensions
                 </label>
                 <input
@@ -608,12 +642,12 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setForm({ ...form, dimensions: e.target.value })
                   }
-                  className="mt-1 w-full rounded-sm border border-rule bg-paper px-3 py-2 text-sm outline-none focus:border-navy focus:bg-white"
+                  className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm outline-none focus:border-navy focus:bg-white"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold tracking-wider text-ink uppercase">
+                <label className="block text-[11px] font-semibold tracking-[0.14em] text-ink uppercase">
                   Short Tagline *
                 </label>
                 <input
@@ -623,12 +657,12 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setForm({ ...form, tagline: e.target.value })
                   }
-                  className="mt-1 w-full rounded-sm border border-rule bg-paper px-3 py-2 text-sm outline-none focus:border-navy focus:bg-white"
+                  className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm outline-none focus:border-navy focus:bg-white"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold tracking-wider text-ink uppercase">
+                <label className="block text-[11px] font-semibold tracking-[0.14em] text-ink uppercase">
                   Composition / Fabric
                 </label>
                 <input
@@ -637,12 +671,12 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setForm({ ...form, composition: e.target.value })
                   }
-                  className="mt-1 w-full rounded-sm border border-rule bg-paper px-3 py-2 text-sm outline-none focus:border-navy focus:bg-white"
+                  className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm outline-none focus:border-navy focus:bg-white"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold tracking-wider text-ink uppercase">
+                <label className="block text-[11px] font-semibold tracking-[0.14em] text-ink uppercase">
                   Description
                 </label>
                 <textarea
@@ -651,12 +685,12 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setForm({ ...form, description: e.target.value })
                   }
-                  className="mt-1 w-full rounded-sm border border-rule bg-paper px-3 py-2 text-sm outline-none focus:border-navy focus:bg-white"
+                  className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm outline-none focus:border-navy focus:bg-white"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold tracking-wider text-ink uppercase">
+                <label className="block text-[11px] font-semibold tracking-[0.14em] text-ink uppercase">
                   Product Photo (Upload or URL)
                 </label>
                 <input
@@ -670,7 +704,7 @@ export default function AdminPage() {
                   value={form.image}
                   onChange={(e) => setForm({ ...form, image: e.target.value })}
                   placeholder="/images/catalog/cashmere/item-01.jpg"
-                  className="mt-2 w-full rounded-sm border border-rule bg-paper px-3 py-2 text-xs outline-none focus:border-navy focus:bg-white"
+                  className="mt-2 w-full border border-rule bg-paper px-3 py-2 text-xs outline-none focus:border-navy focus:bg-white"
                 />
               </div>
             </div>
@@ -679,13 +713,13 @@ export default function AdminPage() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-sm border border-rule px-5 py-2.5 text-xs font-semibold tracking-wider text-steel uppercase hover:border-navy"
+                className="border border-rule px-5 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-steel uppercase hover:border-navy"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-sm bg-navy px-6 py-2.5 text-xs font-semibold tracking-wider text-white uppercase hover:bg-navy-light"
+                className="bg-navy px-6 py-2.5 text-[11px] font-semibold tracking-[0.16em] text-white uppercase hover:bg-navy-light"
               >
                 {form.id ? "Save Changes" : "Add to Catalogue"}
               </button>
@@ -693,6 +727,6 @@ export default function AdminPage() {
           </form>
         </div>
       )}
-    </section>
+    </div>
   );
 }

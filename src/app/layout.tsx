@@ -3,6 +3,7 @@ import { Inter, Libre_Baskerville } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PreviewBanner } from "@/components/PreviewBanner";
+import { WhatsAppConcierge } from "@/components/WhatsAppConcierge";
 import { siteConfig } from "@/data/siteConfig";
 import { ProductStoreProvider } from "@/lib/productStore";
 import "./globals.css";
@@ -40,6 +41,7 @@ export default function RootLayout({
           <Header />
           <main>{children}</main>
           <Footer />
+          <WhatsAppConcierge />
         </ProductStoreProvider>
       </body>
     </html>

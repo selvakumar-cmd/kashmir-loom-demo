@@ -6,12 +6,60 @@
   html {
     scroll-behavior: smooth;
     background-color: #ffffff;
-    color: #181c20;
+    color: #141619;
   }
 
   body {
     background-color: #ffffff;
-    color: #181c20;
+    color: #141619;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #7a1c2b;
+    color: #ffffff;
+  }
+}
+
+/* Subtle architectural marquee for global export destinations */
+@keyframes kti-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.kti-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: kti-marquee 38s linear infinite;
+}
+
+.kti-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes kti-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.kti-hero-fade {
+  animation: kti-fade-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kti-marquee-track,
+  .kti-hero-fade {
+    animation: none;
   }
 }

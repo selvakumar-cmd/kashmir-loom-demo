@@ -31,30 +31,30 @@ export function Header() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-40 shadow-sm">
-      {/* Corporate Top Contact Bar */}
-      <div className="hidden border-b border-white/10 bg-navy-light text-[11px] text-white/80 md:block">
+    <header className="sticky top-0 z-40 shadow-md">
+      {/* Corporate Top Utility Bar */}
+      <div className="hidden border-b border-white/10 bg-navy-light text-[11px] text-white/75 md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 lg:px-10">
           <div className="flex items-center gap-5">
             <a
               href={`mailto:${siteConfig.email}`}
-              className="inline-flex items-center gap-1.5 transition hover:text-white"
+              className="inline-flex items-center gap-1.5 transition hover:text-brass-light"
             >
-              <Mail className="h-3.5 w-3.5 text-brass" />
+              <Mail className="h-3 w-3 text-brass" />
               {siteConfig.email}
             </a>
             <a
               href={generalEnquiryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 transition hover:text-white"
+              className="inline-flex items-center gap-1.5 transition hover:text-brass-light"
             >
-              <Phone className="h-3.5 w-3.5 text-brass" />
+              <Phone className="h-3 w-3 text-brass" />
               {siteConfig.phoneMainDisplay}
             </a>
-            <span className="text-white/30">|</span>
-            <span className="text-white/70">
-              In Market Since {siteConfig.establishedYear} · Exporting to 63+ Countries
+            <span className="text-white/20">|</span>
+            <span className="tracking-[0.08em] text-white/60">
+              In Market Since {siteConfig.establishedYear} · 63+ Countries
             </span>
           </div>
 
@@ -63,28 +63,28 @@ export function Header() {
               href={siteConfig.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 transition hover:text-white"
+              className="inline-flex items-center gap-1.5 transition hover:text-brass-light"
             >
-              <Instagram className="h-3.5 w-3.5 text-brass" />
+              <Instagram className="h-3 w-3 text-brass" />
               {siteConfig.instagramHandle}
             </a>
-            <span className="text-white/30">|</span>
+            <span className="text-white/20">|</span>
             <Link
               href="/admin"
-              className="inline-flex items-center gap-1 font-medium text-white/90 transition hover:text-amber-300"
+              className="inline-flex items-center gap-1 font-medium text-white/85 transition hover:text-brass-light"
             >
-              <Lock className="h-3 w-3" />
-              Admin Login
+              <Lock className="h-3 w-3 text-brass" />
+              Admin
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Main Navigation Bar */}
-      <div className="border-b border-white/10 bg-navy">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-6 lg:px-10">
-          <Link href="/" className="flex shrink-0 items-center gap-3">
-            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-white p-0.5 sm:h-11 sm:w-11">
+      {/* Main Maison Navigation */}
+      <div className="border-b border-brass/20 bg-navy/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-6 lg:px-10">
+          <Link href="/" className="group flex shrink-0 items-center gap-3.5">
+            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-white p-0.5 ring-1 ring-brass/70 ring-offset-2 ring-offset-navy sm:h-11 sm:w-11">
               <Image
                 src="/images/brand/logo.png"
                 alt={siteConfig.brandName}
@@ -95,35 +95,35 @@ export function Header() {
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-serif text-base font-bold tracking-wide text-white sm:text-lg">
+              <span className="font-serif text-base font-bold tracking-wide text-white transition group-hover:text-brass-light sm:text-[18px]">
                 {siteConfig.brandName}
               </span>
-              <span className="text-[10px] tracking-[0.18em] text-brass uppercase">
-                Est. {siteConfig.establishedYear} · New Delhi &amp; Kashmir
+              <span className="text-[9.5px] tracking-[0.24em] text-brass uppercase">
+                Est. {siteConfig.establishedYear} · Kashmir &amp; New Delhi
               </span>
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-6 text-[13px] font-medium tracking-wide text-white/85 lg:flex xl:gap-7">
+          <nav className="hidden items-center gap-6 text-[12px] font-medium tracking-[0.12em] text-white/80 uppercase lg:flex xl:gap-7">
             <Link
               href="/"
-              className={`border-b-2 py-1 transition ${
+              className={`border-b py-1.5 transition ${
                 isActive("/")
-                  ? "border-crimson text-white"
-                  : "border-transparent hover:text-white"
+                  ? "border-brass text-white"
+                  : "border-transparent hover:text-brass-light"
               }`}
             >
               Home
             </Link>
             <Link
               href="/about"
-              className={`border-b-2 py-1 transition ${
+              className={`border-b py-1.5 transition ${
                 isActive("/about")
-                  ? "border-crimson text-white"
-                  : "border-transparent hover:text-white"
+                  ? "border-brass text-white"
+                  : "border-transparent hover:text-brass-light"
               }`}
             >
-              About Us
+              About
             </Link>
 
             <div
@@ -134,22 +134,22 @@ export function Header() {
               <Link
                 href="/products"
                 onClick={() => setProductsMenuOpen(false)}
-                className={`inline-flex items-center gap-1 border-b-2 py-1 transition ${
+                className={`inline-flex items-center gap-1 border-b py-1.5 transition ${
                   isActive("/products")
-                    ? "border-crimson text-white"
-                    : "border-transparent hover:text-white"
+                    ? "border-brass text-white"
+                    : "border-transparent hover:text-brass-light"
                 }`}
               >
                 Products
-                <ChevronDown className="h-3.5 w-3.5 opacity-75" />
+                <ChevronDown className="h-3.5 w-3.5 opacity-70" />
               </Link>
 
               {productsMenuOpen && (
-                <div className="absolute left-0 top-full w-56 border border-rule bg-white py-2 shadow-xl">
+                <div className="absolute left-0 top-full w-60 border border-brass/30 bg-navy py-2 shadow-2xl">
                   <Link
                     href="/products"
                     onClick={() => setProductsMenuOpen(false)}
-                    className="block border-b border-rule/60 px-4 py-2 text-xs font-semibold tracking-wider text-navy uppercase hover:bg-paper"
+                    className="block border-b border-white/10 px-5 py-2.5 text-[11px] font-semibold tracking-[0.16em] text-brass uppercase hover:bg-navy-light"
                   >
                     All Collections (24)
                   </Link>
@@ -158,7 +158,7 @@ export function Header() {
                       key={cat}
                       href={`/products?category=${encodeURIComponent(cat)}`}
                       onClick={() => setProductsMenuOpen(false)}
-                      className="block px-4 py-2 text-xs font-medium text-steel transition hover:bg-paper hover:text-crimson"
+                      className="block px-5 py-2.5 text-[11px] font-medium tracking-[0.12em] text-white/80 uppercase transition hover:bg-navy-light hover:text-brass-light"
                     >
                       {cat}
                     </Link>
@@ -169,30 +169,30 @@ export function Header() {
 
             <Link
               href="/private-label"
-              className={`border-b-2 py-1 transition ${
+              className={`border-b py-1.5 transition ${
                 isActive("/private-label")
-                  ? "border-crimson text-white"
-                  : "border-transparent hover:text-white"
+                  ? "border-brass text-white"
+                  : "border-transparent hover:text-brass-light"
               }`}
             >
               Private Label
             </Link>
             <Link
               href="/shade-cards"
-              className={`border-b-2 py-1 transition ${
+              className={`border-b py-1.5 transition ${
                 isActive("/shade-cards")
-                  ? "border-crimson text-white"
-                  : "border-transparent hover:text-white"
+                  ? "border-brass text-white"
+                  : "border-transparent hover:text-brass-light"
               }`}
             >
               Shade Cards
             </Link>
             <Link
               href="/contact"
-              className={`border-b-2 py-1 transition ${
+              className={`border-b py-1.5 transition ${
                 isActive("/contact")
-                  ? "border-crimson text-white"
-                  : "border-transparent hover:text-white"
+                  ? "border-brass text-white"
+                  : "border-transparent hover:text-brass-light"
               }`}
             >
               Contact
@@ -202,7 +202,7 @@ export function Header() {
           <div className="hidden shrink-0 items-center gap-3 lg:flex">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-sm bg-crimson px-5 py-2.5 text-xs font-semibold tracking-[0.12em] text-white uppercase transition hover:bg-crimson-dark"
+              className="inline-flex items-center gap-2 border border-brass/70 bg-brass/10 px-5 py-2.5 text-[11px] font-semibold tracking-[0.18em] text-brass-light uppercase transition hover:bg-brass hover:text-navy"
             >
               <MessageCircle className="h-3.5 w-3.5" />
               Get A Quote
@@ -214,7 +214,7 @@ export function Header() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            className="inline-flex items-center justify-center rounded-sm border border-white/20 p-2 text-white lg:hidden"
+            className="inline-flex items-center justify-center border border-white/20 p-2 text-white lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" />
@@ -227,11 +227,11 @@ export function Header() {
         {/* Mobile Drawer */}
         {mobileOpen && (
           <div className="border-t border-white/10 bg-navy-light px-5 py-4 lg:hidden">
-            <div className="flex flex-col divide-y divide-white/10 text-sm font-medium text-white/90">
+            <div className="flex flex-col divide-y divide-white/10 text-xs font-medium tracking-[0.14em] text-white/90 uppercase">
               {[
                 { href: "/", label: "Home" },
                 { href: "/about", label: "About Us" },
-                { href: "/products", label: "All Products" },
+                { href: "/products", label: "All Collections" },
                 { href: "/private-label", label: "Private Label & OEM" },
                 { href: "/shade-cards", label: "Viscose Shade Cards" },
                 { href: "/contact", label: "Contact & Export Desk" },
@@ -241,7 +241,7 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between py-3 hover:text-white"
+                  className="flex items-center justify-between py-3.5 hover:text-brass-light"
                 >
                   <span>{link.label}</span>
                   {link.href === "/admin" && (
@@ -255,7 +255,7 @@ export function Header() {
               href={generalEnquiryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-sm bg-crimson px-5 py-3 text-xs font-semibold tracking-[0.12em] text-white uppercase"
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 bg-brass px-5 py-3.5 text-[11px] font-semibold tracking-[0.18em] text-navy uppercase"
             >
               <MessageCircle className="h-4 w-4" />
               Request Quote on WhatsApp

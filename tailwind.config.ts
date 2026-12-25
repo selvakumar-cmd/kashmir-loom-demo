@@ -9,15 +9,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        navy: "#0F1923",
-        "navy-light": "#172534",
-        crimson: "#8B1E2D",
-        "crimson-dark": "#6E1522",
-        brass: "#9E7C41",
-        ink: "#181C20",
-        steel: "#4A5562",
-        paper: "#F6F7F8",
-        rule: "#DDE2E7",
+        navy: "#0B1218",
+        "navy-light": "#121C26",
+        crimson: "#7A1C2B",
+        "crimson-dark": "#5F1420",
+        brass: "#B59457",
+        "brass-light": "#D1B57D",
+        ink: "#141619",
+        steel: "#525B65",
+        paper: "#F5F4F1",
+        rule: "#E5E3DE",
       },
       fontFamily: {
         serif: ["var(--font-serif)", "Georgia", "serif"],
