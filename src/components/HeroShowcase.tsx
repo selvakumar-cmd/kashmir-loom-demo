@@ -66,9 +66,9 @@ export function HeroShowcase() {
         <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/95 to-navy/60" />
       </div>
 
-      <div className="relative mx-auto grid max-w-7xl items-stretch lg:min-h-[640px] lg:grid-cols-12">
+      <div className="relative mx-auto grid max-w-7xl items-stretch lg:min-h-[540px] lg:grid-cols-12">
         {/* Left Editorial Column */}
-        <div className="flex flex-col justify-center px-5 py-14 sm:px-8 sm:py-20 lg:col-span-7 lg:py-24 lg:pl-10 lg:pr-14">
+        <div className="flex flex-col justify-center px-5 py-12 sm:px-8 sm:py-16 lg:col-span-7 lg:py-14 lg:pl-10 lg:pr-14">
           <div className="flex items-center gap-3">
             <span className="h-px w-10 bg-brass" />
             <p className="text-[11px] font-semibold tracking-[0.26em] text-brass uppercase">
@@ -138,22 +138,26 @@ export function HeroShowcase() {
           </div>
         </div>
 
-        {/* Right Full-Height Editorial Frame */}
-        <div className="relative min-h-[420px] border-t border-white/10 lg:col-span-5 lg:min-h-full lg:border-l lg:border-t-0">
-          <div
-            key={current.src}
-            className="kti-hero-fade relative h-full w-full overflow-hidden bg-navy-light"
-          >
-            <Image
-              src={current.src}
-              alt={current.alt}
-              fill
-              priority
-              className={`object-cover ${current.position}`}
-              sizes="(max-width: 1024px) 100vw, 42vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/20 to-transparent" />
-          </div>
+        {/* Right Full-Height Editorial Frame (Preloaded Crossfade) */}
+        <div className="relative min-h-[420px] overflow-hidden border-t border-white/10 bg-navy-light lg:col-span-5 lg:min-h-full lg:border-l lg:border-t-0">
+          {HERO_SLIDES.map((slide, idx) => (
+            <div
+              key={slide.code}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-out ${
+                idx === active ? "opacity-100" : "pointer-events-none opacity-0"
+              }`}
+            >
+              <Image
+                src={slide.src}
+                alt={slide.alt}
+                fill
+                priority
+                className={`object-cover ${slide.position}`}
+                sizes="(max-width: 1024px) 100vw, 42vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/20 to-transparent" />
+            </div>
+          ))}
 
           {/* Subtle Editorial Plate */}
           <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between gap-4 p-5 sm:p-7">

@@ -51,7 +51,7 @@ export function CatalogGrid() {
     <div className="mx-auto max-w-7xl px-5 py-12 sm:px-6 lg:px-10 lg:py-16">
       {/* Editorial Filter Toolbar */}
       <div className="flex flex-col gap-5 border-b border-rule pb-6 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap gap-x-5 gap-y-2">
+        <div className="flex flex-wrap gap-x-4 gap-y-2 lg:flex-nowrap">
           {CATEGORIES.map((category) => {
             const count =
               category === "All"
@@ -64,7 +64,7 @@ export function CatalogGrid() {
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`border-b-2 pb-1.5 text-[11px] font-semibold tracking-[0.16em] uppercase transition ${
+                className={`whitespace-nowrap border-b-2 pb-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase transition ${
                   active
                     ? "border-crimson text-navy"
                     : "border-transparent text-steel hover:border-brass hover:text-navy"
@@ -77,7 +77,7 @@ export function CatalogGrid() {
           })}
         </div>
 
-        <div className="relative w-full lg:w-72">
+        <div className="relative w-full shrink-0 lg:w-56">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-steel" />
           <input
             type="text"

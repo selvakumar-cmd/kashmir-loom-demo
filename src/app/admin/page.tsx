@@ -432,14 +432,14 @@ export default function AdminPage() {
         </div>
 
         {/* Filter & Search */}
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap gap-2">
+        <div className="mt-6 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+          <div className="flex flex-wrap gap-1.5">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setFilterCat(cat)}
-                className={`border px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase transition ${
+                className={`whitespace-nowrap border px-2.5 py-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase transition ${
                   filterCat === cat
                     ? "border-navy bg-navy text-white"
                     : "border-rule bg-white text-steel hover:border-navy"
@@ -450,7 +450,7 @@ export default function AdminPage() {
             ))}
           </div>
 
-          <div className="relative w-full sm:w-64">
+          <div className="relative w-full shrink-0 xl:w-56">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-steel" />
             <input
               type="text"
@@ -465,21 +465,21 @@ export default function AdminPage() {
         {/* Data Table */}
         <div className="mt-5 overflow-x-auto border border-rule bg-white">
           <table className="min-w-full divide-y divide-rule text-left text-sm">
-            <thead className="bg-navy text-[10px] font-semibold tracking-[0.18em] text-brass uppercase">
+            <thead className="bg-navy text-[10px] font-semibold tracking-[0.16em] text-brass uppercase">
               <tr>
-                <th className="px-4 py-3.5">Product</th>
-                <th className="px-4 py-3.5">SKU</th>
-                <th className="px-4 py-3.5">Collection</th>
-                <th className="px-4 py-3.5">Status</th>
-                <th className="px-4 py-3.5 text-right">Actions</th>
+                <th className="px-3 py-3">Product</th>
+                <th className="px-3 py-3">SKU</th>
+                <th className="px-3 py-3">Collection</th>
+                <th className="px-3 py-3">Status</th>
+                <th className="px-3 py-3 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-rule">
               {filtered.map((p) => (
                 <tr key={p.id} className="transition hover:bg-paper/70">
-                  <td className="px-4 py-3">
-                    <div className="flex items-center gap-3">
-                      <div className="relative h-12 w-10 shrink-0 overflow-hidden border border-rule bg-paper">
+                  <td className="px-3 py-2.5">
+                    <div className="flex max-w-[230px] items-center gap-2.5 xl:max-w-[300px]">
+                      <div className="relative h-11 w-9 shrink-0 overflow-hidden border border-rule bg-paper">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={p.image}
@@ -488,31 +488,31 @@ export default function AdminPage() {
                         />
                       </div>
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-ink">
+                        <p className="truncate text-xs font-semibold text-ink">
                           {p.name}
                         </p>
-                        <p className="truncate text-xs text-steel">
+                        <p className="truncate text-[11px] text-steel">
                           {p.tagline}
                         </p>
                       </div>
                     </div>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-ink">
+                  <td className="whitespace-nowrap px-3 py-2.5 font-mono text-[11px] text-ink">
                     {p.code}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-xs text-steel">
+                  <td className="whitespace-nowrap px-3 py-2.5 text-xs text-steel">
                     {p.category}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3">
-                    <span className="inline-block bg-paper px-2.5 py-1 text-[10px] font-semibold tracking-wider text-navy uppercase">
+                  <td className="whitespace-nowrap px-3 py-2.5">
+                    <span className="inline-block bg-paper px-2 py-1 text-[9.5px] font-semibold tracking-wider text-navy uppercase">
                       {p.availability}
                     </span>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-right">
+                  <td className="whitespace-nowrap px-3 py-2.5 text-right">
                     <button
                       type="button"
                       onClick={() => openEdit(p)}
-                      className="mr-2 inline-flex items-center gap-1 border border-rule px-2.5 py-1.5 text-[11px] font-medium text-navy hover:border-navy"
+                      className="mr-1.5 inline-flex items-center gap-1 border border-rule px-2 py-1 text-[11px] font-medium text-navy hover:border-navy"
                     >
                       <Pencil className="h-3 w-3" />
                       Edit
@@ -524,7 +524,7 @@ export default function AdminPage() {
                           deleteProduct(p.id);
                         }
                       }}
-                      className="inline-flex items-center gap-1 border border-crimson/30 px-2.5 py-1.5 text-[11px] font-medium text-crimson hover:bg-crimson hover:text-white"
+                      className="inline-flex items-center gap-1 border border-crimson/30 px-2 py-1 text-[11px] font-medium text-crimson hover:bg-crimson hover:text-white"
                     >
                       <Trash2 className="h-3 w-3" />
                       Delete
