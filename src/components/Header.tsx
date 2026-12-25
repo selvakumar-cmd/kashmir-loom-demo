@@ -58,6 +58,7 @@ export function Header() {
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle navigation menu"
+          aria-expanded={mobileOpen}
           className="inline-flex items-center justify-center rounded-md p-2 text-charcoal lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

@@ -105,13 +105,12 @@ export function ShadeCardGallery() {
               </button>
             </div>
 
-            <div className="relative aspect-[9/16] w-full overflow-hidden rounded-xl border border-stone bg-white">
-              <Image
+            <div className="overflow-hidden rounded-xl border border-stone bg-white">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src={selectedCard.image}
                 alt={selectedCard.title}
-                fill
-                className="object-contain"
-                sizes="(max-width: 768px) 100vw, 672px"
+                className="block h-auto w-full"
               />
             </div>
           </div>

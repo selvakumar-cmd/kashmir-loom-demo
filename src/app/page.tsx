@@ -59,10 +59,10 @@ export default function HomePage() {
               </div>
               <div>
                 <p className="font-serif text-xl font-semibold text-charcoal sm:text-2xl">
-                  63+ Countries
+                  63+
                 </p>
                 <p className="mt-0.5 text-[11px] text-muted sm:text-xs">
-                  Global Export Network
+                  Countries Exported
                 </p>
               </div>
               <div>
