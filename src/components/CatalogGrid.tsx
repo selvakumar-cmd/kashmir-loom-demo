@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MessageCircle, Search } from "lucide-react";
@@ -16,6 +16,18 @@ export function CatalogGrid() {
     "All" | ProductCategory
   >("All");
   const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    const onSelectCategory = (event: Event) => {
+      const custom = event as CustomEvent<"All" | ProductCategory>;
+      if (custom.detail) {
+        setSelectedCategory(custom.detail);
+      }
+    };
+    window.addEventListener("kti-select-category", onSelectCategory);
+    return () =>
+      window.removeEventListener("kti-select-category", onSelectCategory);
+  }, []);
 
   const filteredProducts = PRODUCTS.filter((product) => {
     const matchesCategory =
@@ -38,15 +50,16 @@ export function CatalogGrid() {
     >
       <div className="flex flex-col gap-6 border-b border-stone pb-8 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-xs font-semibold tracking-[0.2em] text-gold uppercase">
-            Curated Catalogue
+          <p className="text-xs font-semibold tracking-[0.2em] text-gold-dark uppercase">
+            Export &amp; Wholesale Catalogue
           </p>
           <h2 className="mt-2 font-serif text-3xl font-medium text-charcoal sm:text-4xl">
-            Explore by Collection
+            Explore Our 6 Collections
           </h2>
           <p className="mt-2 max-w-xl text-sm text-muted">
-            Select any piece to inspect weave specifications, dimensions, and
-            material details. Direct quotes are shared privately via WhatsApp.
+            Select any piece to view fabric specifications, dimensions, and
+            private-label options. Direct quotations are shared privately via
+            WhatsApp.
           </p>
         </div>
 
@@ -76,7 +89,7 @@ export function CatalogGrid() {
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`rounded-full px-5 py-2 text-xs font-medium tracking-wider uppercase transition ${
+                className={`rounded-full px-4 py-2 text-xs font-medium tracking-wider uppercase transition sm:px-5 ${
                   active
                     ? "bg-charcoal text-ivory"
                     : "border border-stone bg-white text-walnut hover:border-gold"
@@ -114,7 +127,7 @@ export function CatalogGrid() {
           </button>
         </div>
       ) : (
-        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filteredProducts.map((product) => (
             <article
               key={product.id}
@@ -122,46 +135,44 @@ export function CatalogGrid() {
             >
               <Link
                 href={`/products/${product.slug}`}
-                className="relative aspect-[3/4] w-full overflow-hidden bg-sand"
+                className="relative aspect-[3/4] w-full overflow-hidden bg-sand/40"
               >
                 <Image
                   src={product.image}
                   alt={product.name}
                   fill
-                  className="object-cover transition duration-700 group-hover:scale-105"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover object-top transition duration-700 group-hover:scale-105"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 />
-                <div className="absolute left-3.5 top-3.5 flex items-center gap-2">
-                  <span className="rounded-full bg-ivory/95 px-3 py-1 text-[10px] font-semibold tracking-[0.15em] text-charcoal uppercase backdrop-blur-sm">
+                <div className="absolute left-3 top-3 flex items-center gap-2">
+                  <span className="rounded-full bg-ivory/95 px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-charcoal uppercase shadow-sm backdrop-blur-sm">
                     {product.category}
                   </span>
                 </div>
-                <span className="absolute bottom-3.5 right-3.5 rounded-full bg-charcoal/85 px-3 py-1 text-[10px] font-medium tracking-wider text-ivory backdrop-blur-sm">
+                <span className="absolute bottom-3 right-3 rounded-full bg-charcoal/85 px-2.5 py-1 text-[10px] font-medium tracking-wider text-ivory backdrop-blur-sm">
                   {product.code}
                 </span>
               </Link>
 
-              <div className="flex flex-1 flex-col p-6">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-medium tracking-wider text-gold-dark uppercase">
-                    {product.availability}
-                  </span>
-                </div>
+              <div className="flex flex-1 flex-col p-5">
+                <span className="text-[10px] font-semibold tracking-wider text-gold-dark uppercase">
+                  {product.availability}
+                </span>
 
                 <Link href={`/products/${product.slug}`}>
-                  <h3 className="mt-2 font-serif text-2xl font-medium leading-snug text-charcoal transition group-hover:text-gold-dark">
+                  <h3 className="mt-1.5 font-serif text-xl font-medium leading-snug text-charcoal transition group-hover:text-gold-dark">
                     {product.name}
                   </h3>
                 </Link>
 
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
+                <p className="mt-2 flex-1 text-xs leading-relaxed text-muted">
                   {product.tagline}
                 </p>
 
-                <div className="mt-5 flex items-center gap-2.5 border-t border-stone/70 pt-4">
+                <div className="mt-5 flex items-center gap-2 border-t border-stone/70 pt-4">
                   <Link
                     href={`/products/${product.slug}`}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-charcoal px-4 py-2.5 text-xs font-medium tracking-wider text-charcoal uppercase transition hover:bg-charcoal hover:text-ivory"
+                    className="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-charcoal px-3 py-2 text-[11px] font-medium tracking-wider text-charcoal uppercase transition hover:bg-charcoal hover:text-ivory"
                   >
                     Details
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -170,7 +181,7 @@ export function CatalogGrid() {
                     href={getProductEnquiryUrl(product)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-charcoal px-4 py-2.5 text-xs font-medium tracking-wider text-ivory uppercase transition hover:bg-walnut"
+                    className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-charcoal px-3 py-2 text-[11px] font-medium tracking-wider text-ivory uppercase transition hover:bg-walnut"
                   >
                     <MessageCircle className="h-3.5 w-3.5 text-gold" />
                     Enquire

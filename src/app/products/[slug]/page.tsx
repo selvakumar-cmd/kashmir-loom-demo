@@ -128,7 +128,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     src={item.image}
                     alt={item.name}
                     fill
-                    className="object-cover"
+                    className="object-cover object-top"
                     sizes="96px"
                   />
                 </div>

@@ -12,7 +12,7 @@ export function PreviewBanner() {
         <span className="hidden sm:inline">
           <span className="mx-2 text-ivory/40">•</span>
           <span className="text-ivory/80">
-            Sample Catalogue &amp; Placeholder Brand — Ready for Your Domain
+            Full Preview — Pending Final Launch &amp; Domain Connection
           </span>
         </span>
       </div>

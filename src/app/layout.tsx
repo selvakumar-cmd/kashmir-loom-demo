@@ -19,7 +19,7 @@ const sans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: `${siteConfig.brandName} | Artisanal Shawls, Kaleens & Clothes`,
+  title: `${siteConfig.brandName} | Est. 1970 · Kashmiri Shawls & Export Catalogue`,
   description: siteConfig.hero.description,
 };
 

@@ -6,49 +6,53 @@ export const siteConfig = {
   previewMode: true,
   previewStudioName: "Selva Web Studio",
 
-  // Client Brand Details — update these when client shares final brand & domain
-  brandName: "Kashmir Loom & Heritage",
-  brandSubtitle: "Artisanal Shawls · Hand-Knotted Kaleens · Heritage Apparel",
-  domain: "yourdomain.com",
-  location: "Srinagar, Kashmir · Worldwide Wholesale & Retail Enquiries",
+  // Client Brand Details
+  brandName: "Kashmir Textile Industries",
+  establishedYear: "1970",
+  brandSubtitle:
+    "Manufacturers & Global Exporters Since 1970 · Exporting to 63+ Countries",
+  domain: "kashmirtextileindustries.com",
+  manufacturingLocation: "Kashmir (Industrial Estate), Jammu & Kashmir, India",
+  officeAddress: "27, M Block, Basement, Lajpat Nagar 2, New Delhi 110024, India",
 
-  // Contact Details (pre-configured with client's WhatsApp number)
-  whatsappNumber: "919541355415",
-  phoneDisplay: "+91 95413 55415",
-  email: "enquiries@yourdomain.com",
-  instagramHandle: "@mursaleen.abbass",
-  instagramUrl: "https://instagram.com/mursaleen.abbass",
+  // Contact Details (updated per client specification)
+  whatsappNumber: "918750221992",
+  phoneMainDisplay: "+91 87502 21992",
+  phoneSecondaryDisplay: "+91 97979 95991",
+  email: "tajsshawls127@gmail.com",
+  instagramHandle: "@kashmir_Textile_Industries",
+  instagramUrl: "https://www.instagram.com/kashmir_Textile_Industries/",
 
   hero: {
-    eyebrow: "Heirloom Craftsmanship from Kashmir",
-    title: "Timeless Shawls, Hand-Knotted Kaleens & Artisanal Wear",
+    eyebrow: "Manufacturers & Exporters Since 1970 · 63+ Countries",
+    title: "Fine Kashmiri Shawls, Silk Cashmere & Artisanal Apparel",
     description:
-      "A curated private catalogue showcasing fine Pashmina weaves, intricate Sozni embroidery, hand-knotted silk carpets, and tailored heritage garments—crafted directly by master artisans.",
+      "Combining master Kashmiri handcraft with precision export manufacturing. Private catalogue showcasing pure Cashmere, Silk Cashmere, Pashmina Shawls, Kaftans, Ponchos, and Fur & Lace wraps—with full OEM private-label customization.",
     image: "/images/hero.jpg",
     primaryCta: "Explore Catalogue",
-    secondaryCta: "Enquire on WhatsApp",
+    secondaryCta: "Request B2B Quote",
   },
 
   heritage: {
-    eyebrow: "Our Craft & Provenance",
-    title: "Preserving Centuries of Loom Mastery",
+    eyebrow: "Who We Are · Since 1970",
+    title: "Crafted in Kashmir, Exported Worldwide from New Delhi",
     description:
-      "Every piece in our collection is selected for authenticity of fibre, patience of knot, and integrity of handwork. From fine-count Pashmina spun on wooden charkhas to silk-on-silk Kaleens woven over months on vertical looms, our catalogue serves both private collectors and discerning boutique buyers.",
+      "Founded in 1970, Kashmir Textile Industries manufactures and exports heirloom shawls, luxury wraps, and resort & winter silhouettes to buyers across 63+ countries. With our production unit in Kashmir (Industrial Estate) and our export house in Lajpat Nagar, New Delhi, we deliver consistent quality at international scale.",
     pillars: [
       {
-        title: "Authentic Fibres",
+        title: "Custom Private-Label & OEM",
         detail:
-          "Pure Changthangi cashmere, mulberry silk, and natural wool sourced and verified at origin.",
+          "Custom dimensions, bespoke colourways, woven brand tags, size labels, and export wash-care tags tailored to your label.",
       },
       {
-        title: "Master Handwork",
+        title: "6 Core Export Lines",
         detail:
-          "Sozni needlework, Kani wooden-bobbin weaving, and 300+ knot-per-square-inch carpet artistry.",
+          "Pure Cashmere, Silk Cashmere, Handworked Pashmina, Embroidered Kaftans, Ponchos & Capes, and Fur & Lace wraps.",
       },
       {
-        title: "Direct Enquiries",
+        title: "Direct Factory Quotations",
         detail:
-          "Private retail and bulk wholesale quotations handled directly via WhatsApp for personalized service.",
+          "Private catalogue with zero public pricing—wholesale, boutique, and custom sample quotes shared directly via WhatsApp.",
       },
     ],
   },

@@ -6,18 +6,18 @@ import { buildWhatsAppUrl } from "@/data/siteConfig";
 
 export function EnquiryForm() {
   const [name, setName] = useState("");
-  const [enquiryType, setEnquiryType] = useState("Retail / Personal");
-  const [category, setCategory] = useState("Shawls");
+  const [enquiryType, setEnquiryType] = useState("Wholesale / Global Export");
+  const [category, setCategory] = useState("Cashmere");
   const [notes, setNotes] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const message = [
-      `Hi! I'd like to submit a catalogue enquiry:`,
-      `• Name: ${name.trim() || "Not specified"}`,
-      `• Enquiry Type: ${enquiryType}`,
-      `• Collection Interest: ${category}`,
-      notes.trim() ? `• Details: ${notes.trim()}` : "",
+      `Hi Kashmir Textile Industries! I'd like to request a quotation:`,
+      `• Name / Company: ${name.trim() || "Not specified"}`,
+      `• Order Type: ${enquiryType}`,
+      `• Collection: ${category}`,
+      notes.trim() ? `• Specifications / Codes: ${notes.trim()}` : "",
     ]
       .filter(Boolean)
       .join("\n");
@@ -36,7 +36,7 @@ export function EnquiryForm() {
             htmlFor="enquiry-name"
             className="block text-xs font-semibold tracking-wider text-walnut uppercase"
           >
-            Your Name / Business
+            Your Name / Company
           </label>
           <input
             id="enquiry-name"
@@ -44,7 +44,7 @@ export function EnquiryForm() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g., Aarav Mehta / Heritage Boutique"
+            placeholder="e.g., Elena Rossi / Atelier Milano"
             className="mt-1.5 w-full rounded-lg border border-stone bg-white px-3.5 py-2.5 text-sm text-charcoal outline-none transition focus:border-gold"
           />
         </div>
@@ -62,9 +62,10 @@ export function EnquiryForm() {
             onChange={(e) => setEnquiryType(e.target.value)}
             className="mt-1.5 w-full rounded-lg border border-stone bg-white px-3.5 py-2.5 text-sm text-charcoal outline-none transition focus:border-gold"
           >
-            <option>Retail / Personal</option>
-            <option>Wholesale / Boutique</option>
-            <option>Custom Size / Commission</option>
+            <option>Wholesale / Global Export</option>
+            <option>OEM / Private Label Manufacturing</option>
+            <option>Boutique / Retail Order</option>
+            <option>Sample Request</option>
           </select>
         </div>
       </div>
@@ -82,10 +83,13 @@ export function EnquiryForm() {
           onChange={(e) => setCategory(e.target.value)}
           className="mt-1.5 w-full rounded-lg border border-stone bg-white px-3.5 py-2.5 text-sm text-charcoal outline-none transition focus:border-gold"
         >
-          <option>Shawls</option>
-          <option>Kaleens (Carpets &amp; Rugs)</option>
-          <option>Clothes (Pherans &amp; Heritage Wear)</option>
-          <option>Full Catalogue / Mixed Order</option>
+          <option>Cashmere</option>
+          <option>Silk Cashmere</option>
+          <option>Pashmina Shawls</option>
+          <option>Kaftans</option>
+          <option>Ponchos &amp; Capes</option>
+          <option>Fur &amp; Laces</option>
+          <option>Custom Shade Card / Mixed Assortment</option>
         </select>
       </div>
 
@@ -94,14 +98,14 @@ export function EnquiryForm() {
           htmlFor="enquiry-notes"
           className="block text-xs font-semibold tracking-wider text-walnut uppercase"
         >
-          Requirements / Product Codes
+          Product Codes, Dimensions, or Custom Label Notes
         </label>
         <textarea
           id="enquiry-notes"
           rows={3}
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          placeholder="Mention product codes, preferred dimensions, colours, or quantity..."
+          placeholder="Mention product codes (e.g., KTI-CS-01), thread shade numbers, quantities, or destination country..."
           className="mt-1.5 w-full rounded-lg border border-stone bg-white px-3.5 py-2.5 text-sm text-charcoal outline-none transition focus:border-gold"
         />
       </div>

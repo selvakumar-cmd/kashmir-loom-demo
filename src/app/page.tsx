@@ -2,33 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDownRight, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
 import { CatalogGrid } from "@/components/CatalogGrid";
+import { CollectionStrip } from "@/components/CollectionStrip";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { ShadeCardGallery } from "@/components/ShadeCardGallery";
 import { buildWhatsAppUrl, siteConfig } from "@/data/siteConfig";
-
-const CATEGORY_HIGHLIGHTS = [
-  {
-    name: "Shawls",
-    subtitle: "Sozni Pashmina & Kani Jamawar",
-    description:
-      "Hand-spun cashmere and traditional wooden-bobbin weaves crafted over months.",
-  },
-  {
-    name: "Kaleens",
-    subtitle: "Hand-Knotted Silk & Wool Carpets",
-    description:
-      "Fine-knot heirloom floor pieces in floral medallion and botanical motifs.",
-  },
-  {
-    name: "Clothes",
-    subtitle: "Heritage Pherans & Artisanal Apparel",
-    description:
-      "Tailored wool and raw-silk silhouettes adorned with Ari, Tilla & Chinar needlework.",
-  },
-];
 
 export default function HomePage() {
   const whatsappDirectUrl = buildWhatsAppUrl(
-    `Hi! I visited ${siteConfig.brandName} and would like to enquire about your products.`
+    `Hi ${siteConfig.brandName}! I'd like to discuss wholesale / B2B export orders.`
   );
 
   return (
@@ -38,10 +19,10 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-12 lg:py-20">
           <div className="lg:col-span-6">
             <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-gold-dark uppercase">
-              <Sparkles className="h-3.5 w-3.5" />
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
               {siteConfig.hero.eyebrow}
             </p>
-            <h1 className="mt-4 font-serif text-4xl font-medium leading-[1.1] tracking-tight text-charcoal sm:text-5xl lg:text-6xl">
+            <h1 className="mt-4 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-charcoal sm:text-5xl lg:text-6xl">
               {siteConfig.hero.title}
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
@@ -70,26 +51,26 @@ export default function HomePage() {
             <div className="mt-10 grid grid-cols-3 gap-3 border-t border-stone pt-6 sm:gap-4">
               <div>
                 <p className="font-serif text-xl font-semibold text-charcoal sm:text-2xl">
-                  100%
+                  Since 1970
                 </p>
                 <p className="mt-0.5 text-[11px] text-muted sm:text-xs">
-                  Artisan Crafted at Origin
+                  Kashmir Manufacturing
                 </p>
               </div>
               <div>
                 <p className="font-serif text-xl font-semibold text-charcoal sm:text-2xl">
-                  3 Core
+                  63+ Countries
                 </p>
                 <p className="mt-0.5 text-[11px] text-muted sm:text-xs">
-                  Shawls · Kaleens · Wear
+                  Global Export Network
                 </p>
               </div>
               <div>
                 <p className="font-serif text-xl font-semibold text-charcoal sm:text-2xl">
-                  Direct
+                  100% OEM
                 </p>
                 <p className="mt-0.5 text-[11px] text-muted sm:text-xs">
-                  Retail &amp; Wholesale Quotes
+                  Private Label &amp; Custom Tags
                 </p>
               </div>
             </div>
@@ -99,7 +80,7 @@ export default function HomePage() {
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-stone bg-sand shadow-xl lg:aspect-[4/3]">
               <Image
                 src={siteConfig.hero.image}
-                alt="Kashmiri Pashmina Shawls and Hand-Knotted Silk Kaleens"
+                alt="Kashmir Textile Industries Artisanal Shawls and Textiles"
                 fill
                 priority
                 className="object-cover"
@@ -110,33 +91,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Three Core Collections Overview */}
-      <section className="border-b border-stone bg-ivory">
-        <div className="mx-auto grid max-w-7xl divide-y divide-stone px-5 sm:px-8 md:grid-cols-3 md:divide-x md:divide-y-0 lg:px-12">
-          {CATEGORY_HIGHLIGHTS.map((item, idx) => (
-            <Link
-              key={item.name}
-              href="#catalogue"
-              className="group block py-8 transition md:px-8 md:first:pl-0 md:last:pr-0"
-            >
-              <span className="text-xs font-semibold tracking-[0.2em] text-gold uppercase">
-                0{idx + 1} · {item.name}
-              </span>
-              <h2 className="mt-2 font-serif text-2xl font-medium text-charcoal group-hover:text-gold-dark">
-                {item.subtitle}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                {item.description}
-              </p>
-            </Link>
-          ))}
-        </div>
-      </section>
+      {/* 6 Core Export Collections */}
+      <CollectionStrip />
 
-      {/* Interactive Product Catalogue (No Pricing, Detail + WhatsApp Enquiry) */}
+      {/* Interactive 24-Piece Product Catalogue (Zero Pricing · Direct WhatsApp Quote) */}
       <CatalogGrid />
 
-      {/* Heritage & Craftsmanship */}
+      {/* Who We Are & Private Label OEM Capabilities */}
       <section
         id="heritage"
         className="border-y border-stone bg-sand/60 py-16 sm:py-24"
@@ -173,7 +134,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Wholesale & Retail Enquiry Section */}
+      {/* OEKO-TEX Viscose Thread Shade Cards */}
+      <ShadeCardGallery />
+
+      {/* Wholesale & Retail Private Consultation */}
       <section
         id="enquire"
         className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:px-12"
@@ -181,22 +145,37 @@ export default function HomePage() {
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="text-xs font-semibold tracking-[0.2em] text-gold-dark uppercase">
-              Private Consultation
+              Export House &amp; Private Consultation
             </p>
             <h2 className="mt-2 font-serif text-3xl font-medium text-charcoal sm:text-4xl">
-              Request Product Availability &amp; Wholesale Quotes
+              Request Wholesale Quotes &amp; Custom Samples
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
               We operate strictly on a private catalogue model without public
-              pricing. Share the pieces or product codes you are interested in,
-              and our team will respond directly on WhatsApp with detailed
-              images, measurements, and quotation options.
+              pricing. Share your selected product codes, custom sizes, brand
+              tag requirements, or thread shade numbers—our New Delhi export
+              desk will reply promptly on WhatsApp.
             </p>
-            <div className="mt-6 rounded-xl border border-stone bg-sand/60 p-4 text-xs leading-relaxed text-walnut">
-              <strong>Direct WhatsApp Desk:</strong> {siteConfig.phoneDisplay}
-              <br />
-              <strong>Wholesale &amp; Export:</strong> Custom dimensions and
-              bulk boutique assortments available on request.
+            <div className="mt-6 space-y-2 rounded-xl border border-stone bg-sand/60 p-5 text-xs leading-relaxed text-walnut">
+              <p>
+                <strong>Main / WhatsApp Desk:</strong>{" "}
+                {siteConfig.phoneMainDisplay}
+              </p>
+              <p>
+                <strong>Alternate Contact:</strong>{" "}
+                {siteConfig.phoneSecondaryDisplay}
+              </p>
+              <p>
+                <strong>Email:</strong> {siteConfig.email}
+              </p>
+              <p>
+                <strong>New Delhi Export Office:</strong>{" "}
+                {siteConfig.officeAddress}
+              </p>
+              <p>
+                <strong>Manufacturing Unit:</strong>{" "}
+                {siteConfig.manufacturingLocation}
+              </p>
             </div>
           </div>
 

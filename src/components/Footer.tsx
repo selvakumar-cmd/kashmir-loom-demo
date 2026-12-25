@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Instagram, Mail, MapPin, Phone } from "lucide-react";
+import { Factory, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { buildWhatsAppUrl, siteConfig } from "@/data/siteConfig";
 
 export function Footer() {
   const whatsappUrl = buildWhatsAppUrl(
-    `Hi! I would like to connect regarding ${siteConfig.brandName}.`
+    `Hi ${siteConfig.brandName}! I would like to connect regarding your wholesale/export catalogue.`
   );
 
   return (
@@ -15,37 +15,43 @@ export function Footer() {
             {siteConfig.brandName}
           </p>
           <p className="mt-2 text-xs tracking-[0.16em] text-gold uppercase">
-            {siteConfig.brandSubtitle}
+            Est. {siteConfig.establishedYear} · Exporting to 63+ Countries
           </p>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-ivory/70">
-            Private digital showcase for authentic Kashmiri Pashmina shawls,
-            hand-knotted Kaleen carpets, and artisanal heritage apparel.
+            Manufacturers and global exporters of pure Cashmere, Silk
+            Cashmere, Pashmina Shawls, Embroidered Kaftans, Ponchos, and Fur
+            &amp; Lace wraps with full OEM private-label customization.
           </p>
         </div>
 
         <div>
           <h3 className="text-xs font-semibold tracking-[0.18em] text-gold uppercase">
-            Collections
+            Quick Links &amp; Collections
           </h3>
           <ul className="mt-4 space-y-2.5 text-sm text-ivory/75">
             <li>
               <Link href="/#catalogue" className="hover:text-ivory">
-                Sozni &amp; Kani Shawls
+                Cashmere, Silk Cashmere &amp; Pashmina
               </Link>
             </li>
             <li>
               <Link href="/#catalogue" className="hover:text-ivory">
-                Hand-Knotted Silk &amp; Wool Kaleens
+                Kaftans, Ponchos &amp; Fur / Laces
               </Link>
             </li>
             <li>
-              <Link href="/#catalogue" className="hover:text-ivory">
-                Heritage Pherans &amp; Artisanal Wear
+              <Link href="/#shade-cards" className="hover:text-ivory">
+                Viscose Thread Shade Cards (OEKO-TEX)
+              </Link>
+            </li>
+            <li>
+              <Link href="/#heritage" className="hover:text-ivory">
+                Private Label &amp; Custom Tags
               </Link>
             </li>
             <li>
               <Link href="/#enquire" className="hover:text-ivory">
-                Wholesale &amp; Custom Orders
+                Request B2B Quotation
               </Link>
             </li>
           </ul>
@@ -53,12 +59,16 @@ export function Footer() {
 
         <div>
           <h3 className="text-xs font-semibold tracking-[0.18em] text-gold uppercase">
-            Direct Contact
+            Export House &amp; Direct Contact
           </h3>
           <ul className="mt-4 space-y-3 text-sm text-ivory/75">
             <li className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-              <span>{siteConfig.location}</span>
+              <span>{siteConfig.officeAddress}</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Factory className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+              <span>{siteConfig.manufacturingLocation}</span>
             </li>
             <li>
               <a
@@ -68,7 +78,19 @@ export function Footer() {
                 className="flex items-center gap-2.5 hover:text-ivory"
               >
                 <Phone className="h-4 w-4 shrink-0 text-gold" />
-                <span>{siteConfig.phoneDisplay} (WhatsApp)</span>
+                <span>
+                  {siteConfig.phoneMainDisplay} (Main / WhatsApp) ·{" "}
+                  {siteConfig.phoneSecondaryDisplay}
+                </span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="flex items-center gap-2.5 hover:text-ivory"
+              >
+                <Mail className="h-4 w-4 shrink-0 text-gold" />
+                <span>{siteConfig.email}</span>
               </a>
             </li>
             <li>
@@ -82,16 +104,13 @@ export function Footer() {
                 <span>{siteConfig.instagramHandle}</span>
               </a>
             </li>
-            <li className="flex items-center gap-2.5">
-              <Mail className="h-4 w-4 shrink-0 text-gold" />
-              <span>{siteConfig.email}</span>
-            </li>
           </ul>
         </div>
       </div>
 
-      <div className="border-t border-ivory/10 px-5 py-5 text-center text-xs text-ivory/50">
-        © {new Date().getFullYear()} {siteConfig.brandName}. All rights reserved.
+      <div className="border-t border-ivory/10 px-5 py-5 text-center text-xs text-ivory/55">
+        © {new Date().getFullYear()} {siteConfig.brandName} · In Market Since{" "}
+        {siteConfig.establishedYear}. All rights reserved.
       </div>
     </footer>
   );

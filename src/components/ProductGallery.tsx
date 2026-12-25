@@ -14,13 +14,13 @@ export function ProductGallery({ images, name }: ProductGalleryProps) {
 
   return (
     <div className="space-y-4">
-      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-stone bg-sand">
+      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-stone bg-sand/40">
         <Image
           src={activeImage}
           alt={name}
           fill
           priority
-          className="object-cover"
+          className="object-cover object-top"
           sizes="(max-width: 1024px) 100vw, 50vw"
         />
       </div>
@@ -42,7 +42,7 @@ export function ProductGallery({ images, name }: ProductGalleryProps) {
                 src={src}
                 alt={`${name} view ${idx + 1}`}
                 fill
-                className="object-cover"
+                className="object-cover object-top"
                 sizes="120px"
               />
             </button>

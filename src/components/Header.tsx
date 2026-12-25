@@ -9,7 +9,7 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const generalEnquiryUrl = buildWhatsAppUrl(
-    `Hi! I visited ${siteConfig.brandName} and would like to enquire about your Shawls, Kaleens & Clothes collection.`
+    `Hi ${siteConfig.brandName}! I visited your catalogue and would like to enquire about your export & wholesale collections.`
   );
 
   return (
@@ -20,28 +20,25 @@ export function Header() {
             {siteConfig.brandName}
           </span>
           <span className="text-[10px] tracking-[0.2em] text-muted uppercase">
-            Srinagar · Kashmir
+            Est. {siteConfig.establishedYear} · Kashmir &amp; New Delhi
           </span>
         </Link>
 
         <nav className="hidden items-center gap-6 text-sm font-medium text-walnut lg:flex xl:gap-8">
-          <Link
-            href="/#catalogue"
-            className="transition-colors hover:text-gold"
-          >
-            Catalogue
+          <Link href="/#catalogue" className="transition-colors hover:text-gold">
+            Collections
+          </Link>
+          <Link href="/#heritage" className="transition-colors hover:text-gold">
+            Private Label
           </Link>
           <Link
-            href="/#heritage"
+            href="/#shade-cards"
             className="transition-colors hover:text-gold"
           >
-            Our Craft
+            Shade Cards
           </Link>
-          <Link
-            href="/#enquire"
-            className="transition-colors hover:text-gold"
-          >
-            Wholesale &amp; Retail
+          <Link href="/#enquire" className="transition-colors hover:text-gold">
+            Contact &amp; Quote
           </Link>
         </nav>
 
@@ -53,7 +50,7 @@ export function Header() {
             className="inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-xs font-medium tracking-wider text-ivory uppercase transition hover:bg-walnut"
           >
             <MessageCircle className="h-3.5 w-3.5 text-gold" />
-            WhatsApp Enquiry
+            Get Quote
           </a>
         </div>
 
@@ -75,21 +72,28 @@ export function Header() {
               onClick={() => setMobileOpen(false)}
               className="py-1.5"
             >
-              Catalogue
+              Collections
             </Link>
             <Link
               href="/#heritage"
               onClick={() => setMobileOpen(false)}
               className="py-1.5"
             >
-              Our Craft
+              Private Label &amp; OEM
+            </Link>
+            <Link
+              href="/#shade-cards"
+              onClick={() => setMobileOpen(false)}
+              className="py-1.5"
+            >
+              Viscose Shade Cards
             </Link>
             <Link
               href="/#enquire"
               onClick={() => setMobileOpen(false)}
               className="py-1.5"
             >
-              Wholesale &amp; Retail
+              Contact &amp; Quote
             </Link>
             <a
               href={generalEnquiryUrl}
@@ -98,7 +102,7 @@ export function Header() {
               className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-xs font-medium tracking-wider text-ivory uppercase"
             >
               <MessageCircle className="h-3.5 w-3.5 text-gold" />
-              WhatsApp Enquiry
+              Request Quote on WhatsApp
             </a>
           </div>
         </div>
