@@ -133,6 +133,7 @@ export function Header() {
             >
               <Link
                 href="/products"
+                onClick={() => setProductsMenuOpen(false)}
                 className={`inline-flex items-center gap-1 border-b-2 py-1 transition ${
                   isActive("/products")
                     ? "border-crimson text-white"
@@ -147,6 +148,7 @@ export function Header() {
                 <div className="absolute left-0 top-full w-56 border border-rule bg-white py-2 shadow-xl">
                   <Link
                     href="/products"
+                    onClick={() => setProductsMenuOpen(false)}
                     className="block border-b border-rule/60 px-4 py-2 text-xs font-semibold tracking-wider text-navy uppercase hover:bg-paper"
                   >
                     All Collections (24)
@@ -155,6 +157,7 @@ export function Header() {
                     <Link
                       key={cat}
                       href={`/products?category=${encodeURIComponent(cat)}`}
+                      onClick={() => setProductsMenuOpen(false)}
                       className="block px-4 py-2 text-xs font-medium text-steel transition hover:bg-paper hover:text-crimson"
                     >
                       {cat}

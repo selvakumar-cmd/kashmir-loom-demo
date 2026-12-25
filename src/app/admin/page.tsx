@@ -325,18 +325,18 @@ export default function AdminPage() {
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex shrink-0 flex-wrap items-center gap-2 md:flex-nowrap">
             <button
               type="button"
               onClick={openAdd}
-              className="inline-flex items-center gap-1.5 rounded-sm bg-crimson px-4 py-2.5 text-xs font-semibold tracking-wider text-white uppercase hover:bg-crimson-dark"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-sm bg-crimson px-3.5 py-2.5 text-xs font-semibold tracking-wider text-white uppercase hover:bg-crimson-dark"
             >
               <Plus className="h-4 w-4" />
               Add Product
             </button>
             <Link
               href="/products"
-              className="inline-flex items-center gap-1.5 rounded-sm border border-navy bg-white px-4 py-2.5 text-xs font-semibold tracking-wider text-navy uppercase hover:bg-navy hover:text-white"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-sm border border-navy bg-white px-3.5 py-2.5 text-xs font-semibold tracking-wider text-navy uppercase hover:bg-navy hover:text-white"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               View Catalogue
@@ -348,7 +348,7 @@ export default function AdminPage() {
                   resetCatalog();
                 }
               }}
-              className="inline-flex items-center gap-1.5 rounded-sm border border-rule bg-white px-3 py-2.5 text-xs font-medium text-steel hover:border-navy hover:text-ink"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-sm border border-rule bg-white px-3 py-2.5 text-xs font-medium text-steel hover:border-navy hover:text-ink"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset
@@ -356,7 +356,7 @@ export default function AdminPage() {
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-sm border border-rule bg-white px-3 py-2.5 text-xs font-medium text-ink hover:bg-navy hover:text-white"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-sm border border-rule bg-white px-3 py-2.5 text-xs font-medium text-ink hover:bg-navy hover:text-white"
             >
               <LogOut className="h-3.5 w-3.5" />
               Sign Out

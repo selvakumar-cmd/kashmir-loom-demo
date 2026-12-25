@@ -21,7 +21,7 @@ const COLLECTION_CARDS = [
   },
   {
     name: "Silk Cashmere",
-    image: "/images/catalog/silk-cashmere/item-01.jpg",
+    image: "/images/catalog/silk-cashmere/item-06.jpg",
     subtitle: "Mulberry silk & cashmere ceremonial wraps",
   },
   {
@@ -161,7 +161,7 @@ export default function HomePage() {
                   src="/images/catalog/pashmina/item-02.jpg"
                   alt="Heritage Kani Pashmina Shawl"
                   fill
-                  className="object-cover object-top"
+                  className="object-cover object-center"
                   sizes="260px"
                 />
               </div>
